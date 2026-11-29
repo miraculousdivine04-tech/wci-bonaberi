@@ -73,8 +73,8 @@ function renderHomeCells() {
 
     const language = document.documentElement.lang === "fr" ? "fr" : "en";
     const labels = language === "fr"
-        ? { location: "Localisation", leader: "Responsable", pastor: "Pasteur de zone", assistant: "Assistant(e)", contact: "Contact", call: "Appeler", coming: "À venir / Coming soon" }
-        : { location: "Location", leader: "Leader", pastor: "Zonal Pastor", assistant: "Assistant", contact: "Contact", call: "Call", coming: "Coming soon / À venir" };
+        ? { location: "Localisation", leader: "Responsable", pastor: "Pasteur de zone", assistant: "Assistant(e)", contact: "Contact", call: "Appeler", coming: "À venir" }
+        : { location: "Location", leader: "Leader", pastor: "Zonal Pastor", assistant: "Assistant", contact: "Contact", call: "Call", coming: "Coming soon" };
 
     homeCellZones.forEach((zone) => {
         const cells = homeCells.filter((cell) => cell.published && cell.zone === zone.id);
@@ -82,7 +82,9 @@ function renderHomeCells() {
         details.className = "cell-zone";
 
         const summary = document.createElement("summary");
-        summary.textContent = `Zone ${zone.id} : ${zone.titleFr} / Zone ${zone.id}: ${zone.titleEn} (${cells.length})`;
+        summary.textContent = language === "fr"
+            ? `Zone ${zone.id} : ${zone.titleFr} (${cells.length})`
+            : `Zone ${zone.id}: ${zone.titleEn} (${cells.length})`;
         details.append(summary);
 
         const list = document.createElement("div");
@@ -96,21 +98,21 @@ function renderHomeCells() {
             const location = document.createElement("p");
             location.className = "cell-zone-field";
             const locationLabel = document.createElement("strong");
-            locationLabel.textContent = `${labels.location} / ${language === "fr" ? "Location" : "Localisation"} : `;
-            location.append(locationLabel, document.createTextNode(`${cell.localisation_fr} / ${cell.localisation_en}`));
+            locationLabel.textContent = `${labels.location} : `;
+            location.append(locationLabel, document.createTextNode(language === "fr" ? cell.localisation_fr : cell.localisation_en));
             card.append(location);
 
             const leader = document.createElement("p");
             leader.className = "cell-zone-field";
             const leaderLabel = document.createElement("strong");
-            leaderLabel.textContent = `${labels.leader} / ${language === "fr" ? "Leader" : "Responsable"} : `;
+            leaderLabel.textContent = `${labels.leader} : `;
             leader.append(leaderLabel, document.createTextNode(cell.responsable ? translateTitle(cell.responsable, language) : labels.coming));
             card.append(leader);
 
             const pastor = document.createElement("p");
             pastor.className = "cell-zone-field";
             const pastorLabel = document.createElement("strong");
-            pastorLabel.textContent = `${labels.pastor} / ${language === "fr" ? "Zonal Pastor" : "Pasteur de zone"} : `;
+            pastorLabel.textContent = `${labels.pastor} : `;
             pastor.append(pastorLabel, document.createTextNode(translateTitle(cell.pasteur, language)));
             card.append(pastor);
 
@@ -118,14 +120,14 @@ function renderHomeCells() {
                 const assistant = document.createElement("p");
                 assistant.className = "cell-zone-field";
                 const assistantLabel = document.createElement("strong");
-                assistantLabel.textContent = `${labels.assistant} / ${language === "fr" ? "Assistant" : "Assistant(e)"} : `;
+                assistantLabel.textContent = `${labels.assistant} : `;
                 assistant.append(assistantLabel, document.createTextNode(translateTitle(cell.assistant, language)));
                 card.append(assistant);
             }
 
             const contacts = document.createElement("div");
             contacts.className = "cell-zone-contacts";
-            appendText(contacts, "strong", "", `${labels.contact} / ${language === "fr" ? "Contact" : "Contact"} :`);
+            appendText(contacts, "strong", "", `${labels.contact} :`);
             if (cell.contact.length) {
                 cell.contact.forEach((number) => {
                     const internationalNumber = `+237${number}`;
@@ -133,7 +135,7 @@ function renderHomeCells() {
                     actions.className = "cell-zone-actions";
                     const call = document.createElement("a");
                     call.href = `tel:${internationalNumber}`;
-                    call.textContent = `${labels.call} / ${language === "fr" ? "Call" : "Appeler"} ${internationalNumber}`;
+                    call.textContent = `${labels.call} ${internationalNumber}`;
                     const whatsapp = document.createElement("a");
                     whatsapp.href = `https://wa.me/237${number}`;
                     whatsapp.target = "_blank";
