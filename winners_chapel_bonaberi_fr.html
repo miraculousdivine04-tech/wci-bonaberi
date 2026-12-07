@@ -49,6 +49,7 @@
     }
     </script>
 
+  <link rel="preload" as="image" href="image/image-pour eglise.jpg">
   <link rel="stylesheet" href="index.css">
 
 </head>
@@ -68,7 +69,7 @@
             <a href="#accueil" class="logo">
 
                 <div class="logo-icon">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeIlgCv1_vXmfp3ckdET-8tTisaETGrO4vzphiGRMA3A&s=10" alt="Logo Winners Chapel Int'l Bonaberi">
+                    <img src="favicon.png" width="42" height="42" alt="Logo Winners Chapel Int'l Bonaberi">
                 </div>
 
                 <div class="logo-text">
@@ -161,6 +162,8 @@
 
                         <img
                             src="image/sunday-service.jpg"
+                            loading="lazy"
+                            decoding="async"
                             alt="Culte"
                         >
 
@@ -193,6 +196,8 @@
 
                         <img
                             src="image/midweek fr.jpg"
+                            loading="lazy"
+                            decoding="async"
                            alt="Prière"
                         >
 
@@ -219,7 +224,10 @@
                     <div class="event-image">
 
                         <img
-                            src="image/convenantFr.jpg"alt="heuree dalliance de priere"
+                            src="image/convenantFr.jpg"
+                            loading="lazy"
+                            decoding="async"
+                            alt="heuree dalliance de priere"
                         >
 
                     </div>
@@ -242,34 +250,35 @@
                     </div>
 
                 </article>
-                <article class="event-card">
-
-                    <div class="event-image">
-
-                        <img
-                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAjOaV2o7K1vqkKlxfIgnZf_ok9NkXSPids3sqKl9elA&s=10"
-                            alt="Culte"
-                        >
-
-                    </div>
-
-                    <div class="event-content">
-
-                        <div class="event-date">
-                         CHAQUE SAMEDI
-                        </div>
-                        <h3>Communion Satellitaire des Vainqueurs (Cellule de Maison)
-                        <br>  Heure : 17h00 - 18h00</h3>
-                        <p>
-                        <br> NB : Pour localiser la cellule de maison la plus proche de chez vous, cliquez sur le bouton rouge ci-dessous.
-                        
-                         <a ref="prayers-fr.html#cellules" class="nav-donate"> nos cellules </a>
-
-
-                    </div>
+            </div>
         </div>
 
     </section>
+
+    <section class="home-cell-section" aria-labelledby="home-cell-heading">
+        <div class="container">
+            <article class="home-cell-card">
+                <div class="home-cell-image">
+                    <img
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAjOaV2o7K1vqkKlxfIgnZf_ok9NkXSPids3sqKl9elA&s=10"
+                        loading="lazy"
+                        decoding="async"
+                        alt="Communion en cellule de maison"
+                    >
+                </div>
+                <div class="home-cell-content">
+                    <p class="home-cell-schedule">
+                        <span>Chaque samedi</span>
+                        <span>17h00 – 18h00</span>
+                    </p>
+                    <h2 id="home-cell-heading">Trouvez une cellule de maison près de chez vous</h2>
+                    <p>Rejoignez la cellule de maison la plus proche pour un temps de communion et de prière.</p>
+                    <a href="prayers-fr.html#cellules" class="btn btn-primary">Trouver une cellule</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
      <!-- =========================================
          agenda
     ========================================== -->
@@ -284,7 +293,7 @@
             <div class="carousel" id="churchCarousel">
                 <div class="carousel-track">
                     <div class="carousel-slide">
-                        <img src="image/946691495-1890351908947595-5373050951176089664-n-1-mxdsnkg0.jpg" alt="DIMANCHE PROCHAIN">
+                        <img src="image/946691495-1890351908947595-5373050951176089664-n-1-mxdsnkg0.jpg" loading="lazy" decoding="async" alt="DIMANCHE PROCHAIN">
                         <div class="carousel-caption">
                             <h2>DIMANCHE PROCHAIN</h2>
                             <p>Dimanche prochain à Winners' Chapel International Bonaberi, nous tiendrons notre culte d'Action de grâce pour SHILOH.<br/>
@@ -293,7 +302,7 @@
                     </div>
 
                     <div class="carousel-slide">
-                        <img src="image/christmas fr.jpg" alt="Fête de Noël des Enfants">
+                        <img src="image/christmas fr.jpg" loading="lazy" decoding="async" alt="Fête de Noël des Enfants">
                         <div class="carousel-caption">
                             <h2>Fête de Noël des Enfants</h2>
                             <p>Rejoignez-nous pour une célébration extérieure pleine de joie, prévue pour le samedi 19 décembre 2026.</p>
@@ -301,7 +310,7 @@
                     </div>
 
                     <div class="carousel-slide">
-                        <img src="image/img-20261019-wa1495-mvfrghns.jpg" alt="SHILOH 2026 LOIN Au Dela">
+                        <img src="image/img-20261019-wa1495-mvfrghns.jpg" loading="lazy" decoding="async" alt="SHILOH 2026 LOIN Au Dela">
                         <div class="carousel-caption">
                             <h2>SHILOH 2026 LOIN Au Dela</h2>
                             <p>Notre convention annuelle SHILOH<br/>
@@ -310,10 +319,10 @@
                     </div>
 
                     <div class="carousel-slide">
-                        <img src="image/loin-au-dessus-leger-mxdsu6f3.jpg" alt="Programme de SHILOH 2026">
+                        <img src="image/loin-au-dessus-leger-mxdsu6f3.jpg" loading="lazy" decoding="async" alt="Programme de SHILOH 2026">
                         <div class="carousel-caption">
                             <h2>Programme de SHILOH 2026</h2>
-                            <p>Jour 1 – Mar 08 déc.<br/>
+                            <p class="is-collapsed">Jour 1 – Mar 08 déc.<br/>
                             19h00 (WAT) – Culte d'ouverture<br/>
                             Jour 2 – Mer 09 déc.<br/>
                             07h00 (WAT) – Heure de visitation<br/>
@@ -328,6 +337,7 @@
                             07h00 (WAT) – Culte d'impartition<br/>
                             Jour 6 – Dim 13 déc.<br/>
                             07h00 (WAT) – Culte d'action de grâce</p>
+                            <button class="carousel-caption-toggle" type="button" aria-expanded="false" data-more-label="Lire la suite" data-less-label="Réduire">Lire la suite</button>
                         </div>
                     </div>
                 </div>
@@ -356,6 +366,8 @@
 
                 <img
                     src="image/image-pour eglise.jpg"
+                    loading="lazy"
+                    decoding="async"
                     alt="Église"
                 >
 
@@ -381,25 +393,6 @@
         </div>
 
     </section>
-
-
-
-
-    <!-- =========================================
-         VERSET
-    ========================================== -->
-    <section class="verse">
-
-        <blockquote>
-            «  Cherchez premièrement le royaume et la justice de Dieu;  et toutes ces choses vous seront données par-dessus.»
-        </blockquote>
-
-        <cite>
-            Mathieu 6:33
-        </cite>
-
-    </section>
-    
 
   <!-- =========================================
          CONTACT
@@ -529,11 +522,11 @@
                     <ul>
 
                         <li>
-                            <a href="https://web.facebook.com/p/Winners-Chapel-International-Bonaberi-61553169941108/" target="_blank" rel="noopener"><img class="social-icon" src="image/Facebook.png" alt=""> Facebook</a>
+                            <a href="https://web.facebook.com/p/Winners-Chapel-International-Bonaberi-61553169941108/" target="_blank" rel="noopener"><img class="social-icon" src="image/Facebook.png" width="20" height="20" loading="lazy" decoding="async" alt=""> Facebook</a>
                         </li>
 
                         <li>
-                            <a href="https://wa.me/237677063687" target="_blank" rel="noopener"><img class="social-icon" src="image/WhatsApp.png" alt=""> WhatsApp</a>
+                            <a href="https://wa.me/237677063687" target="_blank" rel="noopener"><img class="social-icon" src="image/WhatsApp.png" width="20" height="20" loading="lazy" decoding="async" alt=""> WhatsApp</a>
                         </li>
 
                     </ul>
@@ -652,13 +645,19 @@
             const dots = carousel.querySelectorAll(".dot");
             const prevBtn = carousel.querySelector(".prev");
             const nextBtn = carousel.querySelector(".next");
+            const captionToggles = carousel.querySelectorAll(".carousel-caption-toggle");
 
             let index = 0;
             let timer;
 
+            function updateTrackHeight() {
+                track.style.height = `${slides[index].offsetHeight}px`;
+            }
+
             function goToSlide(i) {
                 index = (i + slides.length) % slides.length;
                 track.style.transform = `translateX(-${index * 100}%)`;
+                updateTrackHeight();
 
                 dots.forEach((dot, dotIndex) => {
                     dot.classList.toggle("active", dotIndex === index);
@@ -675,6 +674,7 @@
 
             function startAutoSlide() {
                 clearInterval(timer);
+                if (carousel.querySelector('.carousel-caption-toggle[aria-expanded="true"]')) return;
                 timer = setInterval(nextSlide, 4000);
             }
 
@@ -694,6 +694,26 @@
                     startAutoSlide();
                 });
             });
+
+            captionToggles.forEach((button) => {
+                button.addEventListener("click", () => {
+                    const paragraph = button.previousElementSibling;
+                    const expanded = button.getAttribute("aria-expanded") === "true";
+
+                    paragraph.classList.toggle("is-collapsed", expanded);
+                    button.setAttribute("aria-expanded", String(!expanded));
+                    button.textContent = expanded ? button.dataset.moreLabel : button.dataset.lessLabel;
+                    updateTrackHeight();
+
+                    if (expanded) {
+                        startAutoSlide();
+                    } else {
+                        clearInterval(timer);
+                    }
+                });
+            });
+
+            window.addEventListener("resize", updateTrackHeight);
 
             // Pause : souris (survol) + toucher (maintenir le doigt appuyé)
             carousel.addEventListener("pointerenter", (e) => {

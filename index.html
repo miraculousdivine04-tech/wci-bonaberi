@@ -4,6 +4,7 @@
 <head>
    <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preload" as="image" href="image/image-pour eglise.jpg">
 <title>Winners Chapel International Bonaberi (WCI Bonaberi)</title>
 
 <meta name="description" content="Winners Chapel International Bonaberi (WCI Bonaberi), Living Faith Church in Douala. Services, prayer hour, cell groups and testimonies from the House of Signs and Wonders.">
@@ -68,12 +69,11 @@
                     rgba(50, 0, 8, 0.78),
                     rgba(90, 0, 16, 0.78)
                 ),
-                url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwUOtUpSG4jAymvzeJlxoYQmHYR9kPQsoEW6NLw7IC_Q&s=10");
+                url("image/image-pour eglise.jpg");
 
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
-            background-attachment: fixed;
 
             display: flex;
             justify-content: center;
@@ -96,9 +96,7 @@
 
             border-radius: 50%;
 
-            background: rgba(179, 0, 0, 0.15);
-
-            filter: blur(10px);
+            background: radial-gradient(circle, rgba(179, 0, 0, 0.18), rgba(179, 0, 0, 0) 70%);
 
             z-index: 0;
         }
@@ -129,7 +127,7 @@
 
             text-align: center;
 
-            background: rgba(50, 0, 8, 0.72);
+            background: rgba(50, 0, 8, 0.88);
 
             border: 1px solid rgba(255, 255, 255, 0.18);
 
@@ -138,7 +136,6 @@
             box-shadow:
                 0 25px 70px rgba(0, 0, 0, 0.45);
 
-            backdrop-filter: blur(10px);
         }
 
 
@@ -413,7 +410,6 @@
             body {
                 min-height: 100vh;
                 padding: 20px 0;
-                background-attachment: scroll;
             }
 
             .language-container {
@@ -531,7 +527,9 @@
         <!-- ESPACE POUR TON IMAGE / LOGO -->
         <div class="logo-space">
             <img
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeIlgCv1_vXmfp3ckdET-8tTisaETGrO4vzphiGRMA3A&s=10"
+                src="favicon.png"
+                width="256"
+                height="256"
                 alt="Winners Chapel Int'l Bonaberi"
             >
         </div>
@@ -583,10 +581,10 @@
 
         <div class="footer-socials">
             <a href="https://web.facebook.com/p/Winners-Chapel-International-Bonaberi-61553169941108/" target="_blank" rel="noopener" aria-label="Facebook">
-                <img src="image/Facebook.png" alt="">
+                <img src="image/Facebook.png" width="24" height="24" loading="lazy" decoding="async" alt="">
             </a>
             <a href="https://wa.me/237677063687" target="_blank" rel="noopener" aria-label="WhatsApp">
-                <img src="image/WhatsApp.png" alt="">
+                <img src="image/WhatsApp.png" width="24" height="24" loading="lazy" decoding="async" alt="">
             </a>
         </div>
 

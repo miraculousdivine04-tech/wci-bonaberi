@@ -21,7 +21,6 @@
             --transition: 0.3s ease;
         }
 
-
         /* =========================================
            RESET
         ========================================= */
@@ -37,39 +36,22 @@
         }
 
         body {
-            position: relative;
             font-family: Arial, Helvetica, sans-serif;
             color: var(--noir);
             background: var(--blanc);
             line-height: 1.6;
         }
 
-        body::before {
-            content: "";
-            position: fixed;
-            top: -20px;
-            left: -20px;
-            right: -20px;
-            bottom: -20px;
-
-            background-image:
-                linear-gradient(
-                    rgba(255, 255, 255, 0.55),
-                    rgba(255, 255, 255, 0.55)
-                ),
-                url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwUOtUpSG4jAymvzeJlxoYQmHYR9kPQsoEW6NLw7IC_Q&s=10");
-
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-
-            filter: blur(16px) saturate(0.5);
-            z-index: -1;
-        }
-
         a {
             text-decoration: none;
             color: inherit;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid var(--rouge-clair);
+            outline-offset: 3px;
         }
 
         ul {
@@ -279,7 +261,7 @@
             }
 
             .header-quick-links a:hover {
-                color: var(--bordeaux);
+                color: var(--rouge-hover);
             }
         }
 
@@ -299,7 +281,7 @@
                     rgba(255, 241, 241, 0.97),
                     rgba(255, 255, 255, 0.82)
                 ),
-                url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDnKbUnHUh78v6cw0E40RZrIoAZJNTMDBFpCUiOqeMkQ&s=10")
+                url("image/image-pour eglise.jpg")
                 center/cover;
         }
 
@@ -328,14 +310,16 @@
             margin-bottom: 15px;
         }
 
-        .hero h1 {        
+        .hero h1,
+        .hero h2 {
             text-shadow: 0 2px 12px rgba(255, 255, 255, 0.9), 0 1px 3px rgba(255, 255, 255, 0.9);
             font-size: clamp(42px, 6vw, 76px);
             line-height: 1.05;
             margin-bottom: 25px;
         }
 
-        .hero h1 span {
+        .hero h1 span,
+        .hero h2 span {
             color: var(--rouge);
         }
 
@@ -443,34 +427,6 @@
         .service-card p {
             color: var(--gris);
         }
-
-
-        /* =========================================
-           VERSET / MESSAGE
-        ========================================= */
-
-        .verse {
-            padding: 100px 20px;
-            text-align: center;
-            background: var(--rouge);
-            color: white;
-        }
-
-        .verse blockquote {
-            max-width: 850px;
-            margin: auto;
-            font-size: 30px;
-            font-style: italic;
-            line-height: 1.5;
-        }
-
-        .verse cite {
-            display: block;
-            margin-top: 20px;
-            opacity: 0.85;
-        }
-
-
         /* =========================================
            EVENTS
         ========================================= */
@@ -526,6 +482,68 @@
         .event-content p {
             color: var(--gris);
             font-size: 14px;
+        }
+
+        .home-cell-section {
+            padding: 48px 0 80px;
+            background: var(--vert-pale);
+        }
+
+        .home-cell-card {
+            display: grid;
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+            overflow: hidden;
+            background: var(--blanc);
+            border: 1px solid rgba(30, 132, 73, 0.12);
+            border-radius: 16px;
+            box-shadow: var(--ombre);
+        }
+
+        .home-cell-image {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 340px;
+            background: var(--gris-clair);
+        }
+
+        .home-cell-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .home-cell-content {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            padding: clamp(24px, 5vw, 56px);
+        }
+
+        .home-cell-schedule {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 8px 14px;
+            margin-bottom: 18px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: var(--rouge-pale);
+            color: var(--rouge);
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .home-cell-content h2 {
+            margin-bottom: 14px;
+            font-size: clamp(28px, 4vw, 42px);
+            line-height: 1.15;
+        }
+
+        .home-cell-content > p:not(.home-cell-schedule) {
+            max-width: 540px;
+            margin-bottom: 24px;
+            color: var(--gris);
         }
 
 
@@ -930,7 +948,8 @@
 
 .carousel-track {
   display: flex;
-  transition: transform 0.6s ease-in-out;
+  align-items: flex-start;
+  transition: transform 0.6s ease-in-out, height 0.3s ease;
 }
 
 /* Slide = image en haut + texte en dessous (comme .event-card) */
@@ -948,7 +967,7 @@
 }
 
 .carousel-caption {
-  flex: 1;
+  flex: 0 0 auto;
   padding: 25px;
   background: var(--blanc);
   color: var(--noir);
@@ -965,6 +984,25 @@
   line-height: 1.6;
   color: var(--gris);
   margin: 0;
+}
+
+.carousel-caption p.is-collapsed {
+  display: -webkit-box;
+  overflow: hidden;
+  line-clamp: 4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.carousel-caption-toggle {
+  margin-top: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--rouge);
+  font-weight: bold;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 /* Flèches centrées sur l'image (hauteur image 420px / 2) */
@@ -1145,6 +1183,17 @@
           }
         }
 
+        @media (max-width: 760px) {
+          .home-cell-card {
+              grid-template-columns: 1fr;
+          }
+
+          .home-cell-image {
+              height: 280px;
+              min-height: 0;
+          }
+        }
+
 
         @media (max-width: 600px) {
 
@@ -1176,6 +1225,14 @@
                 height: 320px;
             }
 
+            .home-cell-section {
+                padding: 40px 0 60px;
+            }
+
+            .home-cell-image {
+                height: 220px;
+            }
+
             .carousel-slide img {
                 height: 260px;
             }
@@ -1205,10 +1262,6 @@
 
             .donation-box {
                 padding: 30px 20px;
-            }
-
-            .verse blockquote {
-                font-size: 22px;
             }
 
             .prieres-grid {
@@ -1246,4 +1299,18 @@
     .legal-card h1 { font-size: 25px; }
     .legal-header .logo-text { font-size: 13px; }
     .legal-nav { gap: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }

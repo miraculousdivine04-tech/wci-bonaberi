@@ -49,6 +49,7 @@
     }
     </script>
 
+   <link rel="preload" as="image" href="image/image-pour eglise.jpg">
    <link rel="stylesheet" href="index.css">
 
 </head>
@@ -68,7 +69,7 @@
             <a href="#accueil" class="logo">
 
                 <div class="logo-icon">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeIlgCv1_vXmfp3ckdET-8tTisaETGrO4vzphiGRMA3A&s=10" alt="Logo Winners Chapel Int'l Bonaberi">
+                    <img src="favicon.png" width="42" height="42" alt="Logo Winners Chapel Int'l Bonaberi">
                 </div>
 
                 <div class="logo-text">
@@ -161,6 +162,8 @@
 
                         <img
                             src="image/sunday-service.jpg"
+                            loading="lazy"
+                            decoding="async"
                             alt="Service"
                         >
 
@@ -193,6 +196,8 @@
 
                         <img
                             src="image/midweek en.jpg"
+                            loading="lazy"
+                            decoding="async"
                             alt="Prayer"
                         >
 
@@ -219,7 +224,10 @@
                     <div class="event-image">
 
                         <img
-                            src="image/convenantH.jpg" alt="convenant hour of prayer"
+                            src="image/convenantH.jpg"
+                            loading="lazy"
+                            decoding="async"
+                            alt="convenant hour of prayer"
                         >
 
                     </div>
@@ -240,35 +248,34 @@
 
                     </div>
                 </article>
-                 <article class="event-card">
-
-                    <div class="event-image">
-
-                        <img
-                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAjOaV2o7K1vqkKlxfIgnZf_ok9NkXSPids3sqKl9elA&s=10"
-                            alt="Culte"
-                        >
-
-                    </div>
-
-                    <div class="event-content">
-
-                        <div class="event-date">
-                         EVERY SATURDAY
-                        </div>
-                       <h3> Winners' Satellite Fellowship (Home Cell)
-                        <br> Time: 5.00PM - 6.00PM </h3>
-                        <br>NB: To locate the Home Cell closest your house, click the red button below.</h3>
-                        <a href="prayers-en.html#cellules" class="nav-donate"> Our Cells </a>
-                        </div>
-
-                    </div>
-
-                </article>
          </div>
 
         </div>
 
+    </section>
+
+    <section class="home-cell-section" aria-labelledby="home-cell-heading">
+        <div class="container">
+            <article class="home-cell-card">
+                <div class="home-cell-image">
+                    <img
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAjOaV2o7K1vqkKlxfIgnZf_ok9NkXSPids3sqKl9elA&s=10"
+                        loading="lazy"
+                        decoding="async"
+                        alt="Home Cell fellowship"
+                    >
+                </div>
+                <div class="home-cell-content">
+                    <p class="home-cell-schedule">
+                        <span>Every Saturday</span>
+                        <span>5:00 PM – 6:00 PM</span>
+                    </p>
+                    <h2 id="home-cell-heading">Find a Home Cell near you</h2>
+                    <p>Join the Home Cell closest to your home for fellowship and prayer.</p>
+                    <a href="prayers-en.html#cellules" class="btn btn-primary">Find a Home Cell</a>
+                </div>
+            </article>
+        </div>
     </section>
 
 
@@ -287,7 +294,7 @@
             <div class="carousel" id="churchCarousel">
                 <div class="carousel-track">
                     <div class="carousel-slide">
-                        <img src="image/949734213-4558071594411017-5228704038765259568-n-1-mxdspvjv.jpg" alt="NEXT SUNDAY">
+                        <img src="image/949734213-4558071594411017-5228704038765259568-n-1-mxdspvjv.jpg" loading="lazy" decoding="async" alt="NEXT SUNDAY">
                         <div class="carousel-caption">
                             <h2>NEXT SUNDAY</h2>
                             <p>Next Sunday at Winners' Chapel International Bonaberi shall be our SHILOH thanksgiving Service.<br/>
@@ -296,7 +303,7 @@
                     </div>
 
                     <div class="carousel-slide">
-                        <img src="image/christmas.jpg" alt="Children's Christmas Party">
+                        <img src="image/christmas.jpg" loading="lazy" decoding="async" alt="Children's Christmas Party">
                         <div class="carousel-caption">
                             <h2>Children's Christmas Party</h2>
                             <p>Join us for a fun-filled outdoor celebration scheduled for Saturday, 19th December 2026.</p>
@@ -304,7 +311,7 @@
                     </div>
 
                     <div class="carousel-slide">
-                        <img src="image/img-20261019-wa6650-mvfrgsos.jpg" alt="SHILOH 2026....Far Above">
+                        <img src="image/img-20261019-wa6650-mvfrgsos.jpg" loading="lazy" decoding="async" alt="SHILOH 2026....Far Above">
                         <div class="carousel-caption">
                             <h2>SHILOH 2026....Far Above</h2>
                             <p>Our annual convention SHILOH will take place this week from the 8ᵗʰ to the 13 of December</p>
@@ -312,10 +319,10 @@
                     </div>
 
                     <div class="carousel-slide">
-                        <img src="image/shiloh-2026-mxdsulow.jpg" alt="SHILOH time Table">
+                        <img src="image/shiloh-2026-mxdsulow.jpg" loading="lazy" decoding="async" alt="SHILOH time Table">
                         <div class="carousel-caption">
                             <h2>SHILOH time Table</h2>
-                            <p>Day 1 – Tue 08 Dec<br/>
+                            <p class="is-collapsed">Day 1 – Tue 08 Dec<br/>
                             19:00 WAT – Opening Service<br/>
                             Day 2 – Wed 09 Dec<br/>
                             07:00 WAT – Hour of Visitation<br/>
@@ -330,6 +337,7 @@
                             07:00 WAT – Impartation Service<br/>
                             Day 6 – Sun 13 Dec<br/>
                             07:00 WAT – Thanksgiving Service</p>
+                            <button class="carousel-caption-toggle" type="button" aria-expanded="false" data-more-label="Read more" data-less-label="Read less">Read more</button>
                         </div>
                     </div>
                 </div>
@@ -363,6 +371,8 @@
 
                 <img
                     src="image/image-pour eglise.jpg"
+                    loading="lazy"
+                    decoding="async"
                     alt="Church"
                 >
 
@@ -388,17 +398,6 @@
             </div>
 
         </div>
-
-    </section>
-   <!-- =========================================
-         VERSET
-    ========================================== -->
-    <section class="verse">
-
-        <blockquote>
-            "But seek ye first the kingdom and it's righteousness; and all these things shall be added unto you.''
-        </blockquote>
-        <cite> Matthew 6:33</cite>
 
     </section>
   <!-- =========================================
@@ -527,11 +526,11 @@
                     <ul>
 
                         <li>
-                            <a href="https://web.facebook.com/p/Winners-Chapel-International-Bonaberi-61553169941108/" target="_blank" rel="noopener"><img class="social-icon" src="image/Facebook.png" alt=""> Facebook</a>
+                            <a href="https://web.facebook.com/p/Winners-Chapel-International-Bonaberi-61553169941108/" target="_blank" rel="noopener"><img class="social-icon" src="image/Facebook.png" width="20" height="20" loading="lazy" decoding="async" alt=""> Facebook</a>
                         </li>
 
                         <li>
-                            <a href="https://wa.me/237677063687" target="_blank" rel="noopener"><img class="social-icon" src="image/WhatsApp.png" alt=""> WhatsApp</a>
+                            <a href="https://wa.me/237677063687" target="_blank" rel="noopener"><img class="social-icon" src="image/WhatsApp.png" width="20" height="20" loading="lazy" decoding="async" alt=""> WhatsApp</a>
                         </li>
                     </ul>
 
@@ -649,13 +648,19 @@
             const dots = carousel.querySelectorAll(".dot");
             const prevBtn = carousel.querySelector(".prev");
             const nextBtn = carousel.querySelector(".next");
+            const captionToggles = carousel.querySelectorAll(".carousel-caption-toggle");
 
             let index = 0;
             let timer;
 
+            function updateTrackHeight() {
+                track.style.height = `${slides[index].offsetHeight}px`;
+            }
+
             function goToSlide(i) {
                 index = (i + slides.length) % slides.length;
                 track.style.transform = `translateX(-${index * 100}%)`;
+                updateTrackHeight();
 
                 dots.forEach((dot, dotIndex) => {
                     dot.classList.toggle("active", dotIndex === index);
@@ -672,6 +677,7 @@
 
             function startAutoSlide() {
                 clearInterval(timer);
+                if (carousel.querySelector('.carousel-caption-toggle[aria-expanded="true"]')) return;
                 timer = setInterval(nextSlide, 4000);
             }
 
@@ -691,6 +697,26 @@
                     startAutoSlide();
                 });
             });
+
+            captionToggles.forEach((button) => {
+                button.addEventListener("click", () => {
+                    const paragraph = button.previousElementSibling;
+                    const expanded = button.getAttribute("aria-expanded") === "true";
+
+                    paragraph.classList.toggle("is-collapsed", expanded);
+                    button.setAttribute("aria-expanded", String(!expanded));
+                    button.textContent = expanded ? button.dataset.moreLabel : button.dataset.lessLabel;
+                    updateTrackHeight();
+
+                    if (expanded) {
+                        startAutoSlide();
+                    } else {
+                        clearInterval(timer);
+                    }
+                });
+            });
+
+            window.addEventListener("resize", updateTrackHeight);
 
             // Pause : souris (survol) + toucher (maintenir le doigt appuyé)
             carousel.addEventListener("pointerenter", (e) => {
