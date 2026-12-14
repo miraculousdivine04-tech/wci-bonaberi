@@ -268,9 +268,9 @@
                 <div class="home-cell-content">
                     <p class="home-cell-schedule">
                         <span>Every Saturday</span>
-                        <span>5:00 PM – 6:00 PM</span>
+                       <span>5:00 PM – 6:00 PM</span>
                     </p>
-                    <h2 id="home-cell-heading">Find a Home Cell near you</h2>
+                    <h2 id="home-cell-heading">The Prayer cells are suspended till January</h2>
                     <p>Join the Home Cell closest to your home for fellowship and prayer.</p>
                     <a href="prayers-en.html#cellules" class="btn btn-primary">Find a Home Cell</a>
                 </div>
@@ -288,17 +288,17 @@
         <div class="container">
             <div class="section-title">
                 <h2><span> ANNOUNCEMENTS </span></h2>
-                <p><span> What's happening at WCI Bonaberi this week ? </span> </p>
+                <p><span>What's happening at Winners' Chapel International Bonaberi this week?</span></p>
             </div>
 
             <div class="carousel" id="churchCarousel">
                 <div class="carousel-track">
                     <div class="carousel-slide">
-                        <img src="image/949734213-4558071594411017-5228704038765259568-n-1-mxdspvjv.jpg" loading="lazy" decoding="async" alt="NEXT SUNDAY">
+                        <img src="image/communion_sans_texte.png" loading="lazy" decoding="async" alt="Special Communion Service">
                         <div class="carousel-caption">
                             <h2>NEXT SUNDAY</h2>
-                            <p>Next Sunday at Winners' Chapel International Bonaberi shall be our SHILOH thanksgiving Service.<br/>
-                            1st Service: 7.00AM &amp; 2nd Service: 9.00AM</p>
+                            <p>Join us next Sunday for a special Communion service.<br/>
+                            First service: 7:00 AM &amp; second service: 9:00 AM</p>
                         </div>
                     </div>
 
@@ -306,38 +306,16 @@
                         <img src="image/christmas.jpg" loading="lazy" decoding="async" alt="Children's Christmas Party">
                         <div class="carousel-caption">
                             <h2>Children's Christmas Party</h2>
-                            <p>Join us for a fun-filled outdoor celebration scheduled for Saturday, 19th December 2026.</p>
+                            <p>Join us for a joyful outdoor celebration on Saturday, December 19, 2026.</p>
                         </div>
                     </div>
 
                     <div class="carousel-slide">
-                        <img src="image/img-20261019-wa6650-mvfrgsos.jpg" loading="lazy" decoding="async" alt="SHILOH 2026....Far Above">
+                        <img src="image/believer-foundation-classgif" loading="lazy" decoding="async" alt="New Believers' Foundation School">
                         <div class="carousel-caption">
-                            <h2>SHILOH 2026....Far Above</h2>
-                            <p>Our annual convention SHILOH will take place this week from the 8ᵗʰ to the 13 of December</p>
-                        </div>
-                    </div>
-
-                    <div class="carousel-slide">
-                        <img src="image/shiloh-2026-mxdsulow.jpg" loading="lazy" decoding="async" alt="SHILOH time Table">
-                        <div class="carousel-caption">
-                            <h2>SHILOH time Table</h2>
-                            <p class="is-collapsed">Day 1 – Tue 08 Dec<br/>
-                            06.00PM– Opening Service<br/>
-                            Day 2 – Wed 09 Dec<br/>
-                            06.00AM– Hour of Visitation<br/>
-                            06.00PM– Encounter Night<br/>
-                            Day 3 – Thu 10 Dec<br/>
-                            06.00AM – Hour of Visitation<br/>
-                            06.00PM– Encounter Night<br/>
-                            Day 4 – Fri 11 Dec<br/>
-                            06.00AM– Hour of Visitation<br/>
-                            06.00PM– Encounter Night<br/>
-                            Day 5 – Sat 12 Dec<br/>
-                            06.00AM – Impartation Service<br/>
-                            Day 6 – Sun 13 Dec<br/>
-                            06.00AM – Thanksgiving Service</p>
-                            <button class="carousel-caption-toggle" type="button" aria-expanded="false" data-more-label="Read more" data-less-label="Read less">Read more</button>
+                            <h2>New Believers' Foundation School</h2>
+                            <p>It takes place every Monday. Don't forget to bring your Bible and notebook.<br/>
+                            Time: 6:00 PM</p>
                         </div>
                     </div>
                 </div>
@@ -349,7 +327,6 @@
                     <button class="dot active" type="button" aria-label="Go to image 1"></button>
                     <button class="dot" type="button" aria-label="Go to image 2"></button>
                     <button class="dot" type="button" aria-label="Go to image 3"></button>
-                    <button class="dot" type="button" aria-label="Go to image 4"></button>
                 </div>
             </div>
         </div>
@@ -652,6 +629,7 @@
 
             let index = 0;
             let timer;
+            let pointerStart = null;
 
             function updateTrackHeight() {
                 track.style.height = `${slides[index].offsetHeight}px`;
@@ -678,7 +656,7 @@
             function startAutoSlide() {
                 clearInterval(timer);
                 if (carousel.querySelector('.carousel-caption-toggle[aria-expanded="true"]')) return;
-                timer = setInterval(nextSlide, 4000);
+                timer = setInterval(nextSlide, 2100);
             }
 
             nextBtn.addEventListener("click", () => {
@@ -718,7 +696,7 @@
 
             window.addEventListener("resize", updateTrackHeight);
 
-            // Pause : souris (survol) + toucher (maintenir le doigt appuyé)
+            // Pause on hover and swipe navigation on touch screens.
             carousel.addEventListener("pointerenter", (e) => {
                 if (e.pointerType === "mouse") clearInterval(timer);
             });
@@ -726,12 +704,41 @@
                 if (e.pointerType === "mouse") startAutoSlide();
             });
             carousel.addEventListener("pointerdown", (e) => {
-                if (e.pointerType !== "mouse") clearInterval(timer);
+                if (e.pointerType === "mouse") return;
+                clearInterval(timer);
+                pointerStart = e.target instanceof Element && e.target.closest("button, a")
+                    ? null
+                    : { x: e.clientX, y: e.clientY, time: e.timeStamp };
             });
-            ["pointerup", "pointercancel"].forEach((evt) => {
-                carousel.addEventListener(evt, (e) => {
-                    if (e.pointerType !== "mouse") startAutoSlide();
-                });
+            carousel.addEventListener("pointerup", (e) => {
+                if (e.pointerType === "mouse") return;
+                if (pointerStart) {
+                    const deltaX = e.clientX - pointerStart.x;
+                    const deltaY = e.clientY - pointerStart.y;
+                    if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
+                        const distance = Math.abs(deltaX);
+                        const duration = Math.max(e.timeStamp - pointerStart.time, 1);
+                        const velocity = distance / duration;
+                        const distanceSlides = Math.ceil(distance / (carousel.clientWidth * 0.8));
+                        let speedSlides = 1;
+                        if (distance >= carousel.clientWidth * 0.25) {
+                            if (velocity >= 1.4) speedSlides = 3;
+                            else if (velocity >= 0.8) speedSlides = 2;
+                        }
+                        const slidesToMove = Math.min(
+                            slides.length - 1,
+                            Math.max(distanceSlides, speedSlides)
+                        );
+                        goToSlide(index + (deltaX < 0 ? slidesToMove : -slidesToMove));
+                    }
+                }
+                pointerStart = null;
+                startAutoSlide();
+            });
+            carousel.addEventListener("pointercancel", (e) => {
+                if (e.pointerType === "mouse") return;
+                pointerStart = null;
+                startAutoSlide();
             });
             // Empêche le menu "enregistrer l'image" lors d'un appui long
             carousel.addEventListener("contextmenu", (e) => e.preventDefault());

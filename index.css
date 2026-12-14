@@ -247,7 +247,7 @@
 
         @media (max-width: 900px) {
             .header-quick-links {
-                display: flex;
+                display: none;
                 gap: 14px;
                 align-items: center;
                 margin-right: 12px;
@@ -694,6 +694,24 @@
             font-weight: 700;
             cursor: pointer;
             list-style-position: inside;
+            animation: cell-zone-float 2.6s ease-in-out infinite;
+        }
+
+        .cell-zone summary:hover,
+        .cell-zone summary:focus-visible,
+        .cell-zone[open] summary {
+            animation-play-state: paused;
+        }
+
+        @keyframes cell-zone-float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-2px);
+            }
         }
 
         .cell-zone summary:hover,
@@ -944,6 +962,7 @@
   -webkit-touch-callout: none;
   -webkit-user-select: none;
   user-select: none;
+  touch-action: pan-y;
 }
 
 .carousel-track {
